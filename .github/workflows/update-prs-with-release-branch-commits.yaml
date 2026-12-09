@@ -1,5 +1,4 @@
 name: Update opened PRs from Release Branch
-description: Update opened PRs from their target a release branch with common, non workspace content. 
 on:
   workflow_call:
     inputs:
