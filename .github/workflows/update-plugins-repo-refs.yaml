@@ -157,7 +157,6 @@ jobs:
       regexps: ${{ needs.prepare.outputs.regexps }}
       exclude-workspaces: ${{ needs.prepare.outputs.exclude-workspaces }}
       workspace-path: ${{ inputs.workspace-path }}
-      workspaces: ${{ inputs.workspaces }}
       pr-to-update: ${{ inputs.pr-to-update }}
       overlay-repo: ${{ github.repository }}
       release-branch-pattern: ${{ needs.prepare.outputs.release-branch-pattern }}
@@ -182,7 +181,6 @@ jobs:
       overlay-repo: ${{ github.repository }}
       release-branch-pattern: ${{ needs.prepare.outputs.release-branch-pattern }}
       single-branch: "main" # we want to update only the main branch
-      workspaces: ${{ inputs.workspaces }}
       verbose: false
       debug: false
       allow-workspace-addition: false
