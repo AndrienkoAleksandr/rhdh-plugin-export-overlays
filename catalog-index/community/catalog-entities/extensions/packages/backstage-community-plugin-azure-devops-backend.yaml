@@ -1,0 +1,40 @@
+apiVersion: extensions.backstage.io/v1alpha1
+kind: Package
+metadata:
+  name: backstage-community-plugin-azure-devops-backend
+  namespace: rhdh
+  title: "Azure DevOps Backend"
+  links:
+    - url: https://red.ht/rhdh
+      title: Homepage
+    - url: https://github.com/backstage/community-plugins/issues
+      title: Bugs
+    - title: Source Code
+      url: https://github.com/backstage/community-plugins/tree/main/workspaces/azure-devops
+  annotations:
+    backstage.io/source-location: url:https://github.com/backstage/community-plugins/tree/main/workspaces/azure-devops
+  tags: []
+spec:
+  packageName: "@backstage-community/plugin-azure-devops-backend"
+  # Tag: bs_1.57.1__0.36.0
+  dynamicArtifact: "oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-azure-devops-backend@sha256:50eb6ede76e0f5258ef33f80090d5887d4b9f1a53b18c4ba0de4a113a542422a"
+  version: 0.36.0
+  backstage:
+    role: backend-plugin
+    supportedVersions: 1.57.1
+  author: Red Hat
+  support: community
+  lifecycle: active
+  partOf:
+    - azure-devops
+  appConfigExamples:
+    - title: Default configuration
+      content:
+        azureDevOps:
+          host: dev.azure.com
+          token: ${AZURE_TOKEN}
+          organization: ${AZURE_ORG}
+          pullRequestDashboard:
+            organizations:
+              - organization: ${AZURE_ORG}
+                host: ${AZURE_HOST}

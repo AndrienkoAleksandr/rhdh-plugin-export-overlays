@@ -1,0 +1,7 @@
+{
+  "backstage-community-plugin-rbac": {
+    "workspacePath": "rbac/plugins/rbac",
+    "support": "generally-available",
+    "registryReference": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-rbac:bs_1.54.7__2.3.7"
+  }
+}

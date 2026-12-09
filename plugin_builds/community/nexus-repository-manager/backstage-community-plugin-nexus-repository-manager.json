@@ -1,0 +1,7 @@
+{
+  "backstage-community-plugin-nexus-repository-manager": {
+    "workspacePath": "nexus-repository-manager/plugins/nexus-repository-manager",
+    "support": "community",
+    "registryReference": "ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-nexus-repository-manager:bs_1.54.7__1.27.4"
+  }
+}

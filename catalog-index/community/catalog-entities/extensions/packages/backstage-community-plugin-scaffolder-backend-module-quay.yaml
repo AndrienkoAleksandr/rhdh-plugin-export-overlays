@@ -1,0 +1,32 @@
+apiVersion: extensions.backstage.io/v1alpha1
+kind: Package
+metadata:
+  name: backstage-community-plugin-scaffolder-backend-module-quay
+  namespace: rhdh
+  title: "Scaffolder Backend Module Quay"
+  links:
+    - url: https://red.ht/rhdh
+      title: Homepage
+    - url: https://issues.redhat.com/browse/RHDHBUGS
+      title: "Report issues here. Note: Customers of Red Hat Developer Hub should raise a Red Hat support case instead."
+    - title: Source Code
+      url: https://github.com/backstage/community-plugins/tree/main/workspaces/quay
+  annotations:
+    backstage.io/source-location: url:https://github.com/backstage/community-plugins/tree/main/workspaces/quay
+  tags:
+    - software-templates
+spec:
+  packageName: "@backstage-community/plugin-scaffolder-backend-module-quay"
+  # Tag: bs_1.57.1__2.24.0
+  dynamicArtifact: "oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-community-plugin-scaffolder-backend-module-quay@sha256:8f7ac806e59772ca16fbbe7026daaea4f64c916cdc51ba954ff9c4c2f774a43f"
+  version: 2.24.0
+  backstage:
+    role: backend-plugin-module
+    supportedVersions: 1.57.1
+  author: Red Hat
+  support: community
+  lifecycle: active
+  partOf:
+    - quay-scaffolder-actions
+  appConfigNotRequired: true
+  appConfigExamples: []
