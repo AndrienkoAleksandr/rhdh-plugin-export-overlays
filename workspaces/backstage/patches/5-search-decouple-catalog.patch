@@ -1,0 +1,102 @@
+# Patch: Decouple catalog dependency from search frontend plugin
+# Reason: Allows the search page to render without throwing NotImplementedError when catalog is disabled
+diff --git plugins/search/src/alpha/SearchPage.tsx plugins/search/src/alpha/SearchPage.tsx
+index 7b3606d..0c93363 100644
+--- plugins/search/src/alpha/SearchPage.tsx
++++ plugins/search/src/alpha/SearchPage.tsx
+@@ -22,7 +22,7 @@ import {
+   Content,
+   useSidebarPinState,
+ } from '@backstage/core-components';
+-import { useApi } from '@backstage/core-plugin-api';
++import { useApi, useApiHolder } from '@backstage/core-plugin-api';
+ import { configApiRef } from '@backstage/frontend-plugin-api';
+ import {
+   catalogApiRef,
+@@ -78,7 +78,8 @@ function SearchPageContent(props: SearchPageProps) {
+   const classes = useSearchPageStyles();
+   const { isMobile } = useSidebarPinState();
+   const { types } = useSearch();
+-  const catalogApi = useApi(catalogApiRef);
++  const apiHolder = useApiHolder();
++  const catalogApi = apiHolder.get(catalogApiRef);
+   const configApi = useApi(configApiRef);
+ 
+   return (
+@@ -93,16 +94,19 @@ function SearchPageContent(props: SearchPageProps) {
+               name="Result Type"
+               defaultValue={configApi.getOptionalString('search.defaultType')}
+               showCounts
+-              types={[
+-                {
+-                  value: 'software-catalog',
+-                  name: 'Software Catalog',
+-                  icon: <CatalogIcon />,
+-                },
+-              ].concat(props.resultTypes)}
++              types={(catalogApi
++                ? [
++                    {
++                      value: 'software-catalog',
++                      name: 'Software Catalog',
++                      icon: <CatalogIcon />,
++                    },
++                  ]
++                : []
++              ).concat(props.resultTypes)}
+             />
+             <Paper className={classes.filters}>
+-              {types.includes('techdocs') && (
++              {catalogApi && types.includes('techdocs') && (
+                 <SearchFilter.Select
+                   className={classes.filter}
+                   label="Entity"
+@@ -122,25 +126,29 @@ function SearchPageContent(props: SearchPageProps) {
+                   }}
+                 />
+               )}
+-              <SearchFilter.Select
+-                className={classes.filter}
+-                label="Kind"
+-                name="kind"
+-                values={async () => {
+-                  const { facets } = await catalogApi.getEntityFacets({
+-                    facets: ['kind'],
+-                  });
+-                  return (facets.kind ?? [])
+-                    .map(facet => facet.value)
+-                    .sort((a, b) => a.localeCompare(b));
+-                }}
+-              />
+-              <SearchFilter.Checkbox
+-                className={classes.filter}
+-                label="Lifecycle"
+-                name="lifecycle"
+-                values={['experimental', 'production']}
+-              />
++              {catalogApi && (
++                <SearchFilter.Select
++                  className={classes.filter}
++                  label="Kind"
++                  name="kind"
++                  values={async () => {
++                    const { facets } = await catalogApi.getEntityFacets({
++                      facets: ['kind'],
++                    });
++                    return (facets.kind ?? [])
++                      .map(facet => facet.value)
++                      .sort((a, b) => a.localeCompare(b));
++                  }}
++                />
++              )}
++              {catalogApi && (
++                <SearchFilter.Checkbox
++                  className={classes.filter}
++                  label="Lifecycle"
++                  name="lifecycle"
++                  values={['experimental', 'production']}
++                />
++              )}
+               {props.searchFilters.map((SearchFilterComponent, index) => (
+                 <SearchFilterComponent key={index} className={classes.filter} />
+               ))}
