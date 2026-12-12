@@ -42,7 +42,7 @@ index 0000000..c7d9943
 +  title: 'RHDH Metadata',
 +  card: {
 +    'RHDH Version': '2.2.0',
-+    'Backstage Version': '1.54.9',
++    'Backstage Version': '1.57.1',
 +    'Last Commit': 'repo @ 2026-09-30T19:56:08Z',
 +  },
 +};

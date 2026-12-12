@@ -1,0 +1,30 @@
+apiVersion: extensions.backstage.io/v1alpha1
+kind: Package
+metadata:
+  name: backstage-plugin-api-docs
+  namespace: rhdh
+  title: 'APIs'
+  links:
+    - url: https://red.ht/rhdh
+      title: Homepage
+    - url: https://github.com/backstage/backstage/issues
+      title: Bugs
+    - title: Source Code
+      url: https://github.com/backstage/backstage/tree/master/plugins/api-docs
+  annotations:
+    backstage.io/source-location: url:https://github.com/backstage/backstage/tree/master/plugins/api-docs
+  tags: []
+spec:
+  packageName: '@backstage/plugin-api-docs'
+  dynamicArtifact: oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-api-docs:bs_1.57.1__0.14.9!backstage-plugin-api-docs
+  version: 0.14.9
+  backstage:
+    role: frontend-plugin-module
+    supportedVersions: 1.57.1
+  author: Red Hat
+  support: generally-available
+  lifecycle: active
+  partOf:
+    - catalog
+  appConfigNotRequired: true
+  appConfigExamples: []

@@ -1,0 +1,30 @@
+apiVersion: extensions.backstage.io/v1alpha1
+kind: Package
+metadata:
+  name: backstage-plugin-app-module-user-settings
+  namespace: rhdh
+  title: 'App Module: User Settings'
+  links:
+    - url: https://red.ht/rhdh
+      title: Homepage
+    - url: https://github.com/backstage/backstage/issues
+      title: Bugs
+    - title: Source Code
+      url: https://github.com/backstage/backstage/tree/master/plugins/app-module-user-settings
+  annotations:
+    backstage.io/source-location: url:https://github.com/backstage/backstage/tree/master/plugins/app-module-user-settings
+  tags: []
+spec:
+  packageName: '@backstage/plugin-app-module-user-settings'
+  dynamicArtifact: oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/backstage-plugin-app-module-user-settings:bs_1.57.1__0.1.4!backstage-plugin-app-module-user-settings
+  version: 0.1.4
+  backstage:
+    role: frontend-plugin-module
+    supportedVersions: 1.57.1
+  author: Red Hat
+  support: generally-available
+  lifecycle: active
+  partOf:
+    - app
+  appConfigNotRequired: true
+  appConfigExamples: []
